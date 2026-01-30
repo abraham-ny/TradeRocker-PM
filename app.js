@@ -1,6 +1,6 @@
 // Configuration
 const CONFIG = {
-    API_URL: 'https://your-backend-url.onrender.com', // Update this with your Render backend URL
+    API_URL: 'https://traderocker.onrender.com',
     REFRESH_INTERVAL: 60000, // 60 seconds
     POLYMARKET_BASE_URL: 'https://polymarket.com'
 };
