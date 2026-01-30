@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POLYMARKET WHALE TRACKER</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="terminal-container">
+        <header class="terminal-header">
+            <div class="header-left">
+                <h1>POLYMARKET WHALE TRACKER</h1>
+                <div class="market-time" id="marketTime"></div>
+            </div>
+            <div class="header-right">
+                <div class="status-indicator">
+                    <span class="status-dot" id="statusDot"></span>
+                    <span id="statusText">CONNECTING...</span>
+                </div>
+                <button class="refresh-btn" id="refreshBtn">REFRESH</button>
+            </div>
+        </header>
+
+        <div class="main-grid">
+            <!-- Market Statistics Panel -->
+            <aside class="stats-panel">
+                <div class="panel-header">MARKET STATISTICS</div>
+                <div class="stat-item">
+                    <div class="stat-label">TOTAL VOLUME</div>
+                    <div class="stat-value" id="totalVolume">$0.00</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">ACTIVE MARKETS</div>
+                    <div class="stat-value" id="activeMarkets">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">WHALE THRESHOLD</div>
+                    <div class="stat-value">$10,000</div>
+                </div>
+                
+                <div class="panel-header" style="margin-top: 20px;">TOP MARKETS BY VOLUME</div>
+                <div id="topMarketsList" class="top-markets-list">
+                    <div class="loading-text">LOADING...</div>
+                </div>
+            </aside>
+
+            <!-- Main Whale Trades Table -->
+            <main class="trades-panel">
+                <div class="panel-header">
+                    <span>WHALE TRANSACTIONS</span>
+                    <span class="auto-refresh">AUTO-REFRESH: <span id="countdown">60</span>s</span>
+                </div>
+                
+                <div class="table-container">
+                    <table class="whale-table">
+                        <thead>
+                            <tr>
+                                <th>TIMESTAMP</th>
+                                <th>ACCOUNT</th>
+                                <th>MONEY MOVED</th>
+                                <th>MARKET</th>
+                                <th>SIDE</th>
+                                <th>PRICE</th>
+                                <th>SIZE</th>
+                                <th>TO WIN</th>
+                                <th>IMPLIED ODDS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tradesTableBody">
+                            <tr>
+                                <td colspan="9" class="loading-row">INITIALIZING WHALE TRACKER...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+
+        <footer class="terminal-footer">
+            <div>POLYMARKET WHALE TRACKER v1.0</div>
+            <div>DATA DELAYED BY ~30 SECONDS | WHALE THRESHOLD: $10,000 USD</div>
+            <div id="lastUpdate">LAST UPDATE: --:--:--</div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
